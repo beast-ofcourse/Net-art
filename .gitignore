@@ -1,0 +1,17 @@
+node_modules/
+.opencode/
+dist/
+coverage/
+.tmp/
+*.tmp
+.pixelart-*.tmp
+pixelart.json
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/critique/
+.impeccable/build/
+playwright-report/
+test-results/
+*.log
+.DS_Store

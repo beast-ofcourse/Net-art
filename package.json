@@ -1,0 +1,50 @@
+{
+  "name": "net-art",
+  "version": "0.0.1",
+  "description": "Agent-native pixel art engine for extremely fast pixel art generation with a self-hosted live web UI.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beast-ofcourse/Net-art.git"
+  },
+  "homepage": "https://github.com/beast-ofcourse/Net-art#readme",
+  "bugs": {
+    "url": "https://github.com/beast-ofcourse/Net-art/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "pixelart": "dist/cli/pixelart.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-web-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run test:all",
+    "test:unit": "npm run build && vitest run tests/unit",
+    "test:cli": "npm run build && vitest run tests/cli",
+    "test:server": "npm run build && vitest run tests/server",
+    "test:e2e": "npm run build && playwright test",
+    "test:all": "npm run build && vitest run tests/unit tests/cli tests/server && playwright test",
+    "test:bench": "npm run build && vitest bench --run tests/unit",
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\""
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "pngjs": "^7.0.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.15.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.4",
+    "tsx": "^4.20.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

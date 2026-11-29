@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Net-art</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#canvas">Skip to canvas</a>
+    <header class="appbar" role="banner">
+      <h1 class="brand">Net-art</h1>
+      <div class="appbar-fields">
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="name" type="text" value="untitled" autocomplete="off" spellcheck="false" />
+        </label>
+        <span class="readout"><span class="field-label">Size</span><strong id="size">8×8</strong></span>
+        <span class="readout"><span class="field-label">Revision</span><strong id="revision" aria-live="polite">0</strong></span>
+        <span class="readout"><span class="field-label">Connection</span><strong id="connection" aria-live="polite">connecting</strong></span>
+      </div>
+      <div class="appbar-actions">
+        <button id="export" type="button" class="button">Export PNG</button>
+        <button id="new-canvas" type="button" class="button">New canvas</button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <nav class="toolrail panel" aria-label="Pixel tools">
+        <button type="button" class="tool" data-tool="paint" aria-pressed="true" aria-label="Paint">Paint</button>
+        <button type="button" class="tool" data-tool="erase" aria-pressed="false" aria-label="Erase">Erase</button>
+        <button type="button" class="tool" data-tool="eyedropper" aria-pressed="false" aria-label="Eyedropper">Pick</button>
+        <button type="button" class="tool" data-tool="fill" aria-pressed="false" aria-label="Flood fill">Fill</button>
+        <button type="button" class="tool" data-tool="rect" aria-pressed="false" aria-label="Filled rectangle">Rect</button>
+        <hr class="separator" />
+        <button type="button" class="tool" id="undo" aria-label="Undo">Undo</button>
+        <button type="button" class="tool" id="redo" aria-label="Redo">Redo</button>
+        <hr class="separator" />
+        <button type="button" class="tool" id="toggle-grid" aria-pressed="true" aria-label="Toggle grid">Grid</button>
+        <button type="button" class="tool" id="zoom-in" aria-label="Zoom in">Zoom +</button>
+        <button type="button" class="tool" id="zoom-out" aria-label="Zoom out">Zoom -</button>
+        <hr class="separator" />
+        <label class="new-size">
+          <span class="field-label">New size</span>
+          <select id="new-size">
+            <option value="8">8×8</option>
+            <option value="16">16×16</option>
+            <option value="32">32×32</option>
+          </select>
+        </label>
+      </nav>
+
+      <section class="canvas-panel panel" aria-label="Pixel canvas">
+        <div class="canvas-stage">
+          <canvas id="canvas" width="8" height="8" tabindex="0" role="img" aria-label="Pixel canvas"></canvas>
+        </div>
+        <div class="canvas-status" role="status" aria-live="polite">
+          <span id="cursor">x=0 y=0</span>
+          <span id="op-status">ready</span>
+          <span id="zoom-status">zoom 16</span>
+        </div>
+      </section>
+
+      <aside class="inspector panel" aria-label="Inspector">
+        <section class="inspector-section" aria-label="Current color">
+          <h2 class="section-title">Color</h2>
+          <label class="color-row">
+            <span class="field-label">Current</span>
+            <input id="color" type="color" value="#000000" aria-label="Current color" />
+          </label>
+          <output id="current-color" class="readout-value">#000000ff</output>
+          <button id="set-transparent" type="button" class="button">Transparent</button>
+        </section>
+
+        <section class="inspector-section" aria-label="Palette">
+          <h2 class="section-title">Palette</h2>
+          <div id="palette" class="palette" role="list"></div>
+          <button id="add-palette" type="button" class="button">Add current</button>
+        </section>
+
+        <section class="inspector-section" aria-label="Operations">
+          <h2 class="section-title">Operations</h2>
+          <ol id="op-log" class="op-log" aria-live="polite"></ol>
+        </section>
+
+        <section class="inspector-section danger-zone" aria-label="Clear canvas">
+          <h2 class="section-title">Clear</h2>
+          <button id="clear" type="button" class="button danger">Clear canvas</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="statusbar" role="contentinfo">
+      <span id="saved">not saved</span>
+      <span>Pixels are canonical `#rrggbbaa`, row-major. Agent edits appear live. Human edits share revision.</span>
+      <span id="version">v0.0.1</span>
+    </footer>
+
+    <noscript>Net-art needs JavaScript for live canvas editing.</noscript>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

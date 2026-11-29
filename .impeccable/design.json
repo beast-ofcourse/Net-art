@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "title": "Design System: Net-art",
+  "extensions": {
+    "colorMeta": {
+      "graphite-bg": { "role": "neutral", "displayName": "Graphite bg", "canonical": "#0e1014" },
+      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#141821" },
+      "panel-raised": { "role": "neutral", "displayName": "Panel raised", "canonical": "#181d27" },
+      "hover": { "role": "neutral", "displayName": "Hover", "canonical": "#1f2531" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#f3f6fb" },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#aab4c4" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#2a3240" },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline strong", "canonical": "#3a4556" },
+      "accent": { "role": "primary", "displayName": "Live accent", "canonical": "#7dd3fc" },
+      "accent-ink": { "role": "neutral", "displayName": "Accent ink", "canonical": "#061018" },
+      "danger": { "role": "danger", "displayName": "Danger", "canonical": "#fb7185" },
+      "transparent-a": { "role": "neutral", "displayName": "Transparent checker A", "canonical": "#1a1d24" },
+      "transparent-b": { "role": "neutral", "displayName": "Transparent checker B", "canonical": "#22262f" },
+      "focus": { "role": "primary", "displayName": "Focus", "canonical": "#7dd3fc" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "App name." },
+      "body": { "displayName": "Body", "purpose": "Controls, status, inspector." },
+      "label": { "displayName": "Label", "purpose": "Field labels." },
+      "mono": { "displayName": "Mono", "purpose": "Revision, size, cursor, color, saved." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "revision-pulse", "value": "220ms ease-out outline", "purpose": "Signal revision change; disabled by prefers-reduced-motion." },
+      { "name": "press", "value": "translateY(1px)", "purpose": "Button press feedback." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "680px" },
+      { "name": "compact", "value": "980px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Panel raised button with hairline; hover; focus; active.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Paint</button>",
+      "css": ".ds-btn-secondary{background:var(--panel-raised,#181d27);color:var(--ink,#f3f6fb);border:1px solid var(--hairline,#2a3240);border-radius:6px;padding:7px 10px;min-height:34px;cursor:pointer}.ds-btn-secondary:hover{border-color:var(--hairline-strong,#3a4556);background:var(--hover,#1f2531)}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}.ds-btn-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Accent primary; not used for every action.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Export PNG</button>",
+      "css": ".ds-btn-primary{background:var(--accent,#7dd3fc);color:var(--accent-ink,#061018);border:1px solid var(--accent,#7dd3fc);border-radius:6px;padding:7px 10px;min-height:34px;cursor:pointer}.ds-btn-primary:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive clear; isolated.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Clear canvas</button>",
+      "css": ".ds-btn-danger{background:var(--panel-raised,#181d27);color:var(--danger,#fb7185);border:1px solid color-mix(in srgb,var(--danger,#fb7185) 45%,var(--hairline,#2a3240));border-radius:6px;padding:7px 10px;min-height:34px;cursor:pointer}.ds-btn-danger:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}"
+    },
+    {
+      "name": "Tool Button",
+      "kind": "button",
+      "refersTo": "button-tool",
+      "description": "Toolrail; aria-pressed active.",
+      "html": "<button class=\"ds-tool\" type=\"button\" aria-pressed=\"true\">Paint</button>",
+      "css": ".ds-tool{background:var(--panel-raised,#181d27);color:var(--ink,#f3f6fb);border:1px solid var(--hairline,#2a3240);border-radius:6px;padding:7px 10px;min-height:34px;width:100%;text-align:left;cursor:pointer}.ds-tool[aria-pressed=true]{border-color:var(--accent,#7dd3fc);color:var(--accent,#7dd3fc);background:var(--panel,#141821)}.ds-tool:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Name/select; focus outline.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"untitled\" />",
+      "css": ".ds-input{background:var(--graphite-bg,#0e1014);color:var(--ink,#f3f6fb);border:1px solid var(--hairline,#2a3240);border-radius:6px;padding:6px 8px}.ds-input:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline panel; not nested.",
+      "html": "<section class=\"ds-panel\"><h2>Color</h2></section>",
+      "css": ".ds-panel{background:var(--panel,#141821);color:var(--ink,#f3f6fb);border:1px solid var(--hairline,#2a3240);border-radius:6px;padding:12px;min-width:0}"
+    },
+    {
+      "name": "Pixel Canvas",
+      "kind": "custom",
+      "refersTo": "canvas",
+      "description": "Pixelated canvas; grid; checkerboard; keyboard.",
+      "html": "<canvas class=\"ds-canvas\" width=\"8\" height=\"8\" tabindex=\"0\" role=\"img\" aria-label=\"Pixel canvas\"></canvas>",
+      "css": ".ds-canvas{image-rendering:pixelated;image-rendering:crisp-edges;border:1px solid var(--hairline-strong,#3a4556);background:transparent;cursor:crosshair;touch-action:none;max-width:100%;height:auto}.ds-canvas:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}"
+    },
+    {
+      "name": "Palette Swatch",
+      "kind": "chip",
+      "refersTo": "panel",
+      "description": "Color swatch; checkerboard; aria-pressed.",
+      "html": "<button class=\"ds-swatch\" type=\"button\" aria-pressed=\"false\" aria-label=\"Use #00000000\"><span style=\"display:block;width:100%;height:100%;border-radius:4px;background:#00000000\"></span></button>",
+      "css": ".ds-swatch{aspect-ratio:1;min-width:0;border:1px solid var(--hairline,#2a3240);border-radius:4px;padding:0;cursor:pointer}.ds-swatch[aria-pressed=true]{border-color:var(--accent,#7dd3fc);outline:1px solid var(--accent,#7dd3fc)}.ds-swatch:focus-visible{outline:2px solid var(--focus,#7dd3fc);outline-offset:2px}"
+    },
+    {
+      "name": "Revision Readout",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Mono live revision + pulse outline.",
+      "html": "<span class=\"ds-readout\"><span>Revision</span><strong id=\"revision\" aria-live=\"polite\">0</strong></span>",
+      "css": ".ds-readout{display:inline-flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}.ds-readout strong{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Instrument",
+    "overview": "Graphite + hairline operating surface; canonical pixels dominate; one live accent; flat tonal depth; keyboard + reduced motion.",
+    "keyCharacteristics": ["Graphite hairline panels", "Canvas dominant", "One accent", "Monospaced truth", "No shadows", "Responsive collapse"],
+    "rules": [
+      { "name": "The Canonical Canvas Rule", "body": "User #rrggbbaa renders exactly; chrome never recolors canvas.", "section": "colors" },
+      { "name": "The One Accent Rule", "body": "#7dd3fc for active/focus/state; danger only destructive.", "section": "colors" },
+      { "name": "The No-Shadow Rule", "body": "Depth tonal + hairline; no shadow cards; revision uses outline.", "section": "elevation" },
+      { "name": "The Canvas-First Rule", "body": "Canvas largest; mobile first.", "section": "layout" },
+      { "name": "The Tabular Truth Rule", "body": "Revision/cursor/size/color mono tabular.", "section": "typography" },
+      { "name": "The No-Glyph-Icon Rule", "body": "Words not Unicode/emoji icons.", "section": "typography" }
+    ],
+    "dos": ["Do preserve aria/keyboard/focus/reduced motion.", "Do keep canonical pixels independent.", "Do use hairline + tonal."],
+    "donts": ["Don't add shadows/glass/kicker/nested cards/glyph icons.", "Don't recolor canvas.", "Don't hide revision/state."]
+  }
+}
