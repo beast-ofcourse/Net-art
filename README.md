@@ -1,4 +1,4 @@
-# Net-art v0.0.1
+# Net-art v0.0.2
 
 Agent-native pixel art engine for extremely fast pixel art generation. One canonical canvas, one revision, three engine tools. A self-hosted webapp shows live agent work and lets a human edit manually. No cloud, no external service.
 

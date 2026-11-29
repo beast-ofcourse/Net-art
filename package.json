@@ -1,6 +1,6 @@
 {
   "name": "net-art",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Agent-native pixel art engine for extremely fast pixel art generation with a self-hosted live web UI.",
   "type": "module",
   "license": "MIT",
@@ -13,7 +13,8 @@
     "url": "https://github.com/beast-ofcourse/Net-art/issues"
   },
   "files": [
-    "dist"
+    "dist",
+    ".opencode/skills/net-art/SKILL.md"
   ],
   "bin": {
     "pixelart": "dist/cli/pixelart.js"
@@ -40,9 +41,9 @@
     "@types/node": "^22.15.0",
     "@types/pngjs": "^6.0.5",
     "@types/ws": "^8.5.13",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.4",
-    "tsx": "^4.20.6"
+    "vitest": "^3.2.4"
   },
   "engines": {
     "node": ">=22"
